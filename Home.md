@@ -1,1 +1,1 @@
-Helló!
+[[Kombinatorika kutatás kezdőknek]]
