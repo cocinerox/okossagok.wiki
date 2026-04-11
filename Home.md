@@ -1,1 +1,0 @@
-[[Kombinatorika kutatás kezdőknek]]
