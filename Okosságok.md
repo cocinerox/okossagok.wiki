@@ -5,3 +5,5 @@
 [[Geometriai hipergráfok színezése kezdőknek]]
 
 [[Euklideszi Ramsey‐elmélet kezdőknek]]
+
+[[Compression schemes és VC-dimenzió kezdőknek]]
