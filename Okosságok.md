@@ -6,4 +6,4 @@
 
 [[Euklideszi Ramsey‐elmélet kezdőknek]]
 
-[[Compression schemes és VC-dimenzió kezdőknek]]
+[[Compression schemes és VC‐dimenzió kezdőknek]]
