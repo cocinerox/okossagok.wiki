@@ -1,6 +1,6 @@
 Az alábbiak mind **euklideszi Ramsey-elmélethez / euklideszi gráfszínezéshez** kapcsolódó nyitott problémák vagy „sejtéscsaládok”. Fontos: egyik sem „könnyű”, de többnél reális kezdőprojekt lehet **speciális esetek, számítógépes keresések, kis konfigurációk, új alsó/felső korlátok** vizsgálata.
 
-Jelölés: egy véges ponthalmaz \(X\) **euklideszi Ramsey-tulajdonságú**, ha minden \(r\)-színezéshez létezik olyan dimenzió \(n\), hogy \(\mathbb R^n\) bármely \(r\)-színezésében van \(X\)-szel egybevágó egyszínű másolat.
+Jelölés: egy véges ponthalmaz $X$ **euklideszi Ramsey-tulajdonságú**, ha minden $r$-színezéshez létezik olyan dimenzió $n$, hogy $\mathbb R^n$ bármely $r$-színezésében van $X$-szel egybevágó egyszínű másolat.
 
 ---
 
@@ -8,7 +8,7 @@ Jelölés: egy véges ponthalmaz \(X\) **euklideszi Ramsey-tulajdonságú**, ha 
 
 **Sejtés.** Minden véges ponthalmaz, amely egy euklideszi gömbön fekszik, euklideszi Ramsey-tulajdonságú.
 
-Ez az egyik központi nyitott probléma. Ismert, hogy ha egy véges \(X\) halmaz Ramsey-tulajdonságú, akkor szükségképpen gömbön kell feküdnie. A nagy kérdés: elégséges-e ez a feltétel?
+Ez az egyik központi nyitott probléma. Ismert, hogy ha egy véges $X$ halmaz Ramsey-tulajdonságú, akkor szükségképpen gömbön kell feküdnie. A nagy kérdés: elégséges-e ez a feltétel?
 
 **Miért kapcsolódik szorosan az euklideszi Ramsey-elmélethez?**  
 Lényegében ez a terület egyik alapklasszifikációs problémája: mely véges konfigurációk kényszeríthetők ki egyszínűen magas dimenzióban?
@@ -50,7 +50,7 @@ Egy kezdő kutató megpróbálhat például ilyen részeseteket:
 
 ## 3. Gömbön fekvő kis ponthalmazok Ramsey-tulajdonsága
 
-**Általánosabb sejtéscsalád.** Legyen \(X\) egy gömbön fekvő kis elemszámú ponthalmaz, például \(|X|=4,5,6\). Igaz-e, hogy \(X\) Ramsey-tulajdonságú?
+**Általánosabb sejtéscsalád.** Legyen $X$ egy gömbön fekvő kis elemszámú ponthalmaz, például $|X|=4,5,6$. Igaz-e, hogy $X$ Ramsey-tulajdonságú?
 
 Három pont esetén a helyzet sokkal kezelhetőbb, mert a háromszögek szimplexek. Négy ponttól kezdve már affinnal függő konfigurációk is megjelennek, például síkbeli körnégyszögek vagy térbeli gömbi négypontos alakzatok.
 
@@ -74,7 +74,7 @@ Egy erős stratégia a Graham-sejtéshez: megmutatni, hogy egy adott gömbi konf
 Itt egy véges ponthalmaz tranzitív, ha az izometriacsoportja tranzitívan hat a pontjaira, vagyis bármely pont bármely másikba vihető a konfiguráció szimmetriájával.
 
 **Miért fontos?**  
-Sok erősen szimmetrikus konfiguráció Ramsey-tulajdonsága ismert vagy könnyebben bizonyítható. Ha egy kis \(X\) ilyenbe beágyazható, akkor \(X\) is Ramsey-tulajdonságú.
+Sok erősen szimmetrikus konfiguráció Ramsey-tulajdonsága ismert vagy könnyebben bizonyítható. Ha egy kis $X$ ilyenbe beágyazható, akkor $X$ is Ramsey-tulajdonságú.
 
 **Kezdőbarát projektötlet.**
 
@@ -86,15 +86,15 @@ Sok erősen szimmetrikus konfiguráció Ramsey-tulajdonsága ismert vagy könnye
 
 ## 5. Euklideszi Ramsey-dimenziók meghatározása
 
-Ha \(X\) Ramsey-tulajdonságú, definiálható az a legkisebb dimenzió
+Ha $X$ Ramsey-tulajdonságú, definiálható az a legkisebb dimenzió
 
-\[
+$$
 N(X,r),
-\]
+$$
 
-amelyre igaz, hogy \(\mathbb R^{N(X,r)}\) minden \(r\)-színezésében van egyszínű, \(X\)-szel egybevágó másolat.
+amelyre igaz, hogy $\mathbb R^{N(X,r)}$ minden $r$-színezésében van egyszínű, $X$-szel egybevágó másolat.
 
-**Probléma.** Határozzuk meg vagy becsüljük \(N(X,r)\)-t egyszerű konfigurációkra.
+**Probléma.** Határozzuk meg vagy becsüljük $N(X,r)$-t egyszerű konfigurációkra.
 
 Példák:
 
@@ -122,15 +122,15 @@ Itt nem feltétlenül kell a teljes Graham-sejtést megoldani. Már az is eredm�
 
 Jelölés:
 
-\[
+$$
 \chi(\mathbb R^2).
-\]
+$$
 
 Jelenleg ismert:
 
-\[
+$$
 5 \leq \chi(\mathbb R^2) \leq 7.
-\]
+$$
 
 Tehát az érték 5, 6 vagy 7.
 
@@ -156,9 +156,9 @@ A Hadwiger–Nelson-probléma egyik konkrét útja:
 
 Ha igen, akkor következne:
 
-\[
+$$
 \chi(\mathbb R^2) \geq 6.
-\]
+$$
 
 Ez hatalmas előrelépés lenne.
 
@@ -184,15 +184,15 @@ Itt csak olyan színezéseket engedünk meg, amelyekben a színosztályok Lebesg
 
 Jelölés:
 
-\[
+$$
 \chi_m(\mathbb R^2).
-\]
+$$
 
 Ismert:
 
-\[
+$$
 5 \leq \chi_m(\mathbb R^2) \leq 7.
-\]
+$$
 
 **Miért kapcsolódik?**
 
@@ -209,19 +209,19 @@ A mérhető színezések természetesebbek analízisből és ergodelméletből n
 
 ## 9. Több tiltott távolság kromatikus száma
 
-Legyen \(D\subset \mathbb R_{>0}\) véges távolsághalmaz. Tekintsük azt a gráfot, amelynek csúcsai a sík pontjai, és két pont akkor szomszédos, ha a távolságuk \(D\)-beli.
+Legyen $D\subset \mathbb R_{>0}$ véges távolsághalmaz. Tekintsük azt a gráfot, amelynek csúcsai a sík pontjai, és két pont akkor szomszédos, ha a távolságuk $D$-beli.
 
 **Probléma.** Határozzuk meg
 
-\[
+$$
 \chi(\mathbb R^2,D)
-\]
+$$
 
-értékét különböző kis \(D\) halmazokra, például
+értékét különböző kis $D$ halmazokra, például
 
-\[
+$$
 D=\{1,\sqrt 2\}, \quad D=\{1,\sqrt 3\}, \quad D=\{1,2\}.
-\]
+$$
 
 **Kapcsolat az euklideszi Ramsey-elmélettel.**  
 Ez azt vizsgálja, milyen színezésekkel lehet elkerülni bizonyos egyszínű távolságokat. Több tiltott távolság esetén erősebb Ramsey-jellegű kényszerek jelennek meg.
@@ -238,7 +238,7 @@ Ez azt vizsgálja, milyen színezésekkel lehet elkerülni bizonyos egyszínű t
 
 ## 10. Egyszínű szabályos sokszögek színezett síkban
 
-**Kérdéscsalád.** Adott \(r\)-színezésben, adott dimenzióban, milyen feltételek mellett kényszeríthető ki egyszínű szabályos háromszög, négyzet, ötszög stb.?
+**Kérdéscsalád.** Adott $r$-színezésben, adott dimenzióban, milyen feltételek mellett kényszeríthető ki egyszínű szabályos háromszög, négyzet, ötszög stb.?
 
 A teljes euklideszi Ramsey-definíció gyakran megengedi, hogy a dimenzió nőjön. De érdekesek a fix dimenziós változatok is, például a sík kétszínezései.
 
@@ -266,7 +266,7 @@ Ismert, hogy sok téglatest- vagy dobozszerű konfiguráció Ramsey-tulajdonság
 
 **Kérdés.** Milyen műveletek őrzik meg a Ramsey-tulajdonságot?
 
-Például ha \(X\) és \(Y\) Ramsey-tulajdonságú, akkor milyen feltételek mellett lesz \(X\times Y\) is az?
+Például ha $X$ és $Y$ Ramsey-tulajdonságú, akkor milyen feltételek mellett lesz $X\times Y$ is az?
 
 **Kutatási lehetőségek.**
 
