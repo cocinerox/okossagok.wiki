@@ -6,4 +6,6 @@
 
 [[Euklideszi Ramsey‐elmélet kezdőknek]]
 
+- [[Leader‐Russell‐Walters‐sejtések]]
+
 [[Compression schemes és VC‐dimenzió kezdőknek]]
