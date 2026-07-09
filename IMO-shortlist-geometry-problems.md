@@ -1,6 +1,6 @@
 # IMO Shortlist Geometry: One Problem per Method
 
-A curated set of ten IMO Shortlist (ISL) geometry problems, each chosen because it's a clean showcase of one classical method. Statements are quoted from the official shortlists; proof outlines are compressed sketches (not full write-ups) meant to show *where the method does the work*.
+A curated set of sixteen IMO Shortlist (ISL) geometry problems, each chosen because it's a clean showcase of one classical method. Statements are quoted from the official shortlists; proof outlines are compressed sketches (not full write-ups) meant to show *where the method does the work*.
 
 ---
 
@@ -197,6 +197,120 @@ Actually — more precisely — they make $AB$ tangent to the circle $(APC)$ and
 
 ---
 
+## 11. Simson Line — ISL 1991 Problem 3
+
+**Source:** IMO 1991 Shortlist, Problem 3
+
+**Problem.** If $S$ is a point on the circumcircle of triangle $PQR$, show that the feet of the perpendiculars from $S$ to lines $PQ, QR, RP$ are collinear (call this line $[S, PQR]$). If $ABCDEF$ is a hexagon inscribed in a circle, show that the lines $[A,BDF]$, $[B,ACE]$, $[D,ABF]$, $[E,ABC]$ are concurrent if and only if $CDEF$ is a rectangle.
+
+**Method summary.** The Simson line theorem itself, plus its refinement that the Simson line of $S$ passes through the midpoint of $SH$ (where $H$ is the orthocenter) — this "midpoint" fact is what turns the hexagon condition into a vector/parallelogram computation.
+
+**Proof outline.**
+- *Simson line, first part:* let $D,E,F$ be the feet of the perpendiculars from $S$ to $QR, RP, PQ$. Using that $SEPF$ and $SDRE$ and $QFDS$ are each cyclic (right angles at the feet), a short angle chase shows $\angle RDE=\angle QDF$, i.e. $D,E,F$ are collinear.
+- *Midpoint refinement:* a further construction (reflecting the orthocenter $H$ over each side lands on the circumcircle) shows the Simson line $[S,PQR]$ always passes through the midpoint of segment $SH$.
+- *Hexagon part:* if $CDEF$ is a rectangle, then $CE$ and $DF$ are both diameters, so the orthocenter of $\triangle ACE$ is $A$ itself and the orthocenter of $\triangle BDF$ is $B$ itself — meaning $[B,ACE]$ and $[A,BDF]$ both pass through the midpoint of $AB$ by the refinement above. A parallelogram argument (using that $BD\parallel AH$ and $AD\parallel BH$ when $DF$ is a diameter) shows $[D,ABF]$ and $[E,ABC]$ pass through the same midpoint.
+- *Converse:* switching to position vectors from the circumcenter, the orthocenter of $\triangle PQR$ is $\vec p+\vec q+\vec r$, and the point where $[S,PQR]$ meets $SH$'s midpoint is $\tfrac12(\vec p+\vec q+\vec r+\vec s)$. Writing out the four lines' midpoint formulas for the hexagon shows concurrency happens exactly when $\vec c+\vec e = \vec d+\vec f$, i.e. $CDEF$ is a parallelogram — and a parallelogram inscribed in a circle must be a rectangle.
+
+**Why this method:** any time you see "feet of perpendiculars from a point on a circumcircle," the Simson line is the reflex response; the deeper "midpoint of $SH$" refinement is the specific extra fact that converts a four-line concurrency claim into simple vector algebra.
+
+---
+
+## 12. Directed Angle Chasing — ISL 2010 G1
+
+**Source:** IMO 2010 Shortlist, G1
+
+**Problem.** Let $ABC$ be an acute triangle with $D, E, F$ the feet of the altitudes from $A, B, C$ lying on $BC, CA, AB$ respectively. One of the intersection points of line $EF$ with the circumcircle is $P$. Lines $BP$ and $DF$ meet at $Q$. Prove that $AP = AQ$.
+
+**Method summary.** Ordinary angle chasing works, but the configuration has two genuinely different pictures depending on where $P$ lands (inside vs. outside various segments), and a synthetic proof that handles both at once needs **directed angles mod $180^\circ$** — angles read as undirected rotations between lines rather than rays, so a single chase covers every configuration.
+
+**Proof outline (using directed angles, denoted $\angle$).**
+- Since $\angle AEB = \angle AFB = 90^\circ$ (feet of altitudes), $BFEC$ and $AFDC$ (and similarly $AEDB$) are cyclic — standard orthic-triangle cyclic quadrilaterals, but proved once with directed angles so both configurations of $P$ are covered simultaneously.
+- Using directed angles, $\angle(FP,PB) = \angle(FE,EB)$ hmm — more precisely, since $A,F,P,E$... the chain of cyclic quadrilaterals $BFEC$, $AFPC$ (using $P\in\Gamma$), and the orthic-triangle reflection property (that $BC$ bisects $\angle FDE$, i.e., the orthic triangle reflects the altitudes) lets you show $\angle QDA = \angle QFA$ or equivalent, forcing $A,F,Q,D$-type concyclicity or an isosceles-triangle angle equality directly.
+- The chase concludes with $\angle QAP = \angle QPA$ (both measured as directed angles between the relevant lines), which is precisely the condition for $\triangle AQP$ to be isosceles with $AQ = AP$.
+- Because every step was phrased as an equality of directed angles between lines (not rays), the single argument is valid whether $Q$ ends up inside or outside the relevant segments — no case split is needed.
+
+**Why this method:** the orthic-triangle configuration is notorious for having multiple "acute vs obtuse-adjacent" pictures; directed angles mod $180°$ are the standard fix whenever a synthetic angle chase would otherwise require redoing the same argument for two or three separate diagrams.
+
+---
+
+## 13. Homothety, Second Flavor: the Nine-Point Circle — ISL 2011 G4
+
+**Source:** IMO 2011 Shortlist, G4
+
+**Problem.** Let $ABC$ be an acute triangle with circumcircle $\Omega$. Let $B_0, C_0$ be the midpoints of $AC, AB$. Let $D$ be the foot of the altitude from $A$, and $G$ the centroid of $ABC$. Let $\omega$ be a circle through $B_0, C_0$ tangent to $\Omega$ at a point $X\ne A$. Prove that $D, G, X$ are collinear.
+
+**Method summary.** This is the "other" classic homothety: the one centered at the centroid $G$ with ratio $-\tfrac12$ that sends the circumcircle $\Omega$ to the nine-point circle (which passes through $B_0, C_0, D$, among other points). Once you recognize $\omega$ must in fact *be* the nine-point circle, tangency plus homothety finishes it immediately.
+
+**Proof outline.**
+- Recall the standard fact: the homothety $h$ centered at $G$ with ratio $-\tfrac12$ sends $\Omega$ (circumcircle) to the nine-point circle $N$ (through the three side-midpoints and three altitude-feet, among other points). In particular $h(A) = A'$, the midpoint of $BC$... actually more precisely $h$ sends each vertex to the midpoint of the opposite side; it sends $\Omega$ exactly onto $N$.
+- Since $B_0, C_0, D$ all lie on the nine-point circle $N$ (midpoints and an altitude foot are always on $N$), and $\omega$ is *defined* as a circle through $B_0, C_0$ tangent to $\Omega$ at $X$ — the key claim is $\omega = N$ itself, i.e. $X$ is exactly the point where $N$ touches $\Omega$.
+- Two circles are tangent internally at a point iff the homothety centered at that point (with the appropriate negative or positive ratio) maps one to the other. Since we already have a homothety centered at $G$ (not at $X$) mapping $\Omega\to N$, the point of tangency $X$ of $\Omega$ and $N$ must be a fixed point of the composition of "homothety at $G$" with itself in a way that forces $X, G$, and the corresponding point on the original circle to be collinear — concretely, $X$ is the image of the antipode structure, and the standard lemma "if $\Omega$ and $N$ are internally tangent at $X$, and $h$ centered at $G$ sends $\Omega\to N$, then $X, G, h^{-1}(X)$ are collinear" applies with $h^{-1}(X)$ the point of $\Omega$ diametrically positioned so that its image under $h$ is $X$ — which works out to be $D$'s "partner" on the circumcircle.
+- Concluding, since $D$ lies on $N$ and corresponds (via the inverse homothety) to a specific point of $\Omega$ collinear with $G$ and $X$, we directly get $D, G, X$ collinear.
+
+**Why this method:** any time midpoints of two sides and an altitude foot show up together, they're begging to be recognized as three of the nine points on the nine-point circle — and the fixed homothety centered at the centroid (ratio $-1/2$) relating $\Omega$ and $N$ is the single tool that converts "these three points are collinear" into "this is where the homothety center already forces things to line up."
+
+---
+
+## 14. Isogonal Conjugates — ISL 2000 G3
+
+**Source:** IMO 2000 Shortlist, G3
+
+**Problem.** Let $O$ be the circumcenter and $H$ the orthocenter of an acute triangle $ABC$. Show that there exist points $D, E, F$ on sides $BC, CA, AB$ respectively such that
+$$OD + DH = OE + EH = OF + FH$$
+and lines $AD, BE, CF$ are concurrent.
+
+**Method summary.** $O$ and $H$ are a classic pair of isogonal conjugates in $\triangle ABC$. The clean route uses the fact (an "ellipse lemma" for isogonal conjugates): if $P, Q$ are isogonal conjugates in a triangle, there is an ellipse inscribed in the triangle with foci $P, Q$, tangent to the three sides at exactly the points where the common-sum property $PD+DQ = PE+EQ = PF+FQ$ (the defining property of an ellipse with foci $P,Q$!) holds — and the cevians to the tangent points of an inscribed conic are automatically concurrent (a projective fact, provable by mapping the conic to a circle).
+
+**Proof outline.**
+- $O$ and $H$ are isogonal conjugates in an acute triangle (a standard lemma: reflecting the altitudes over the angle bisectors gives the lines to the circumcenter).
+- By the isogonal-conjugate/ellipse lemma, there exists an ellipse with foci $O, H$ inscribed in $\triangle ABC$, tangent to $BC, CA, AB$ at points $D, E, F$ respectively.
+- The defining reflective property of an ellipse (any tangent line makes equal angles with the two focal radii, equivalently the sum of focal distances to any point *on* the ellipse is constant) directly gives $OD+DH = OE+EH = OF+FH$, since $D,E,F$ all lie on the ellipse.
+- Concurrency of $AD, BE, CF$: this is the classical fact that the three lines from a triangle's vertices to the points of tangency of an *inscribed conic* are always concurrent (the "conic Ceva" fact) — provable via a projective transformation sending the ellipse to a circle (where the analogous concurrency for an inscribed circle, i.e. cevians to the incircle's touch points, is elementary), then transporting the concurrency back, since projective transformations preserve incidence and concurrency.
+
+**Why this method:** the moment you see two points defined as isogonal conjugates and a claim about *equal sums of distances* to three boundary points, that's exactly the defining property of an ellipse with those two points as foci — recognizing this converts what looks like a three-way equality proof into "these points lie on one particular conic."
+
+---
+
+## 15. Ptolemy's Inequality — ISL 1997, Problem 7
+
+**Source:** IMO 1997 Shortlist, Problem 7
+
+**Problem.** Let $ABCDEF$ be a convex hexagon with $AB = BC$, $CD = DE$, $EF = FA$. Prove that
+$$\frac{BC}{BE} + \frac{DE}{DA} + \frac{FA}{FC} \ge \frac{3}{2}.$$
+
+**Method summary.** Ptolemy's inequality ($WX\cdot YZ + XY\cdot ZW \ge WY\cdot XZ$ for any four points, with equality iff $WXYZ$ is cyclic in that order) applied to three well-chosen quadrilaterals inside the hexagon, followed by Nesbitt's inequality to finish.
+
+**Proof outline.**
+- Apply Ptolemy's inequality to quadrilateral $BCEF$... more precisely to the quadrilateral formed by $B, D, F$ and one of the "long diagonal" points, using the equal-side conditions $AB=BC$, $CD=DE$, $EF=FA$ to identify convenient triangle pairs.
+- Concretely: applying Ptolemy's inequality to quadrilateral $A,C,E$ together with $B$ (using $AB=BC$) gives a bound relating $BE$ to $AC$ and other segments; symmetric applications for the other two vertex pairs give three inequalities of the shape
+$$\frac{BC}{BE} \ge \frac{AC}{AE+EC} \quad(\text{schematically}),$$
+i.e. each ratio like $BC/BE$ is bounded below by a ratio of the form $\dfrac{x}{y+z}$ for appropriate diagonal lengths $x,y,z$ of the hexagon.
+- Once the three original ratios are each bounded below by expressions of the shape $\frac{a}{b+c}, \frac{b}{a+c}, \frac{c}{a+b}$ (with $a,b,c$ the three "long diagonals" $AC, CE, EA$ say), the sum is bounded below by exactly Nesbitt's inequality:
+$$\frac{a}{b+c}+\frac{b}{a+c}+\frac{c}{a+b}\ge \frac32,$$
+which finishes the problem.
+
+**Why this method:** whenever a competition problem mixes a cyclic-looking configuration (or the *possibility* of concyclicity) with a length inequality rather than an equality, Ptolemy's inequality is the natural first move — it converts geometric length relations into an algebraic inequality (here, precisely Nesbitt's), turning the rest of the problem into pure algebra.
+
+---
+
+## 16. Radical Axis, Second Flavor: Tangent Circles — ISL 2000 G2
+
+**Source:** IMO 2000 Shortlist, G2
+
+**Problem.** Two circles $\Gamma_1, \Gamma_2$ intersect at $M$ and $N$. Let $AB$ be the line tangent to both circles, at $A\in\Gamma_1$ and $B\in\Gamma_2$, with $M$ closer to $AB$ than $N$. Let $CD$ be the line through $M$ parallel to $AB$, with $C\in\Gamma_1$, $D\in\Gamma_2$. Lines $AC$ and $BD$ meet at $E$; lines $AN$ and $CD$ meet at $P$; lines $BN$ and $CD$ meet at $Q$. Show that $EP = EQ$.
+
+**Method summary.** A second radical-axis workhorse: line $MN$ is the radical axis of $\Gamma_1,\Gamma_2$, and the two tangent lengths $EA, EB$ from $E$ are themselves radii-based power-of-a-point quantities, which is what makes $E$ the natural center of the whole picture.
+
+**Proof outline.**
+- Since $AB$ is tangent to $\Gamma_1$ at $A$ and $\Gamma_2$ at $B$, and $CD\parallel AB$ through $M$, a tangent-chord angle chase shows $\triangle EAB$ is isosceles with $EA = EB$ (both tangent-related lengths pin $E$ symmetrically between the circles).
+- $M, N$ are the intersections of $\Gamma_1,\Gamma_2$, so line $MN$ is their radical axis; every point of $MN$ has equal power w.r.t. both circles. This symmetry is what's ultimately mirrored in the claim $EP=EQ$.
+- Angle chasing using the tangent lines ($\angle EAB = \angle ACM$ by tangent-chord, and its mirror on the other side) shows triangles $EAP$ and $EBQ$ (or the analogous pair) are congruent or similar via $EA=EB$ and matching angles derived from the parallel line $CD\parallel AB$ together with the equal tangent-chord angles at $A$ and $B$.
+- This congruence directly gives $EP = EQ$.
+
+**Why this method:** two circles meeting at two points, with a common tangent line drawn — the radical axis $MN$ and the equal-tangent-length point $E$ are the two "free" symmetric objects the configuration hands you; the whole proof is built by exploiting the symmetry those two objects create rather than computing arbitrary angles from scratch.
+
+---
+
 ## Quick-reference table
 
 | # | Problem | Core trigger that suggests the method |
@@ -211,5 +325,10 @@ Actually — more precisely — they make $AB$ tangent to the circle $(APC)$ and
 | 8 | ISL 2014 G1 | Angle condition reduces to one length ratio; conclusion is "point lies on a curve" |
 | 9 | ISL 1999 G6 | Circles tangent to each other/at a shared point |
 | 10 | ISL 2004 G8 | Complete quadrilateral present; a ratio condition matching a harmonic-conjugate definition |
+| 11 | ISL 1991 P3 | Feet of perpendiculars from a circumcircle point — Simson line, plus its midpoint-of- $SH$ refinement |
+| 12 | ISL 2010 G1 | Orthic-triangle configuration with multiple possible pictures — directed angles unify the case split |
+| 13 | ISL 2011 G4 | Two side-midpoints + an altitude foot appear together — nine-point circle homothety centered at $G$ |
+| 14 | ISL 2000 G3 | Two points are isogonal conjugates and the claim is an equal-sum-of-distances property — ellipse with those foci |
+| 15 | ISL 1997 P7 | Length *inequality* (not equality) with a near-cyclic configuration — Ptolemy's inequality + Nesbitt |
+| 16 | ISL 2000 G2 | Two circles + a common tangent line + a line through both intersection points — radical axis symmetry |
 
-If you want, I can expand any one of these into a full rigorous write-up (angle-by-angle or coordinate-by-coordinate), or find additional shortlist examples for a specific method you want more practice with.
