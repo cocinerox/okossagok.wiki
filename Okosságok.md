@@ -11,3 +11,5 @@
 [[Compression schemes és VC‐dimenzió kezdőknek]]
 
 [[IMO geometry methods]]
+
+- [[IMO shortlist geometry problems]]
