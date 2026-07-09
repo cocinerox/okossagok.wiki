@@ -9,3 +9,5 @@
 - [[Leader‐Russell‐Walters‐sejtések]]
 
 [[Compression schemes és VC‐dimenzió kezdőknek]]
+
+[[IMO geometry methods]]
